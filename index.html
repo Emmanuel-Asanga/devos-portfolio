@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emmanuel Asanga · Portfolio</title>
+  <meta name="description" content="Portfolio of Emmanuel Asanga, a full-stack developer. Explore projects in an interactive 3D desktop, or switch to recruiter mode for a quick one-page view." />
+  <meta property="og:title" content="Emmanuel Asanga · Full-Stack Developer" />
+  <meta property="og:description" content="An interactive 3D OS-style portfolio. Open the apps, try the terminal." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#04050d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2367e8f9'/><stop offset='1' stop-color='%23f472b6'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%2304050d'/><path d='M16 5l9 5v12l-9 5-9-5V10z' fill='none' stroke='url(%23g)' stroke-width='2.4'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Boot screen -->
+  <div id="boot" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <div class="boot-logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><path d="M24 4l17 9.5v21L24 44 7 34.5v-21z" fill="none" stroke="url(#bl)" stroke-width="3"/><path d="M24 14l8.5 5v10L24 34l-8.5-5V19z" fill="url(#bl)" opacity=".9"/></svg>
+        <span class="boot-os">dev<b>OS</b></span>
+      </div>
+      <pre class="boot-log"></pre>
+      <div class="boot-bar"><i></i></div>
+      <p class="boot-skip">Press any key or click to skip</p>
+    </div>
+  </div>
+
+  <!-- The OS -->
+  <div id="os" aria-hidden="true">
+    <header id="menubar">
+      <div class="mb-left">
+        <button class="mb-logo" id="mb-logo" aria-label="Search apps and projects">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l17 9.5v21L24 44 7 34.5v-21z" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+        </button>
+        <span class="mb-app" id="mb-app">Desktop</span>
+        <nav class="mb-menu" aria-label="Quick open">
+          <button data-open="about">About</button>
+          <button data-open="projects">Projects</button>
+          <button data-open="terminal">Terminal</button>
+          <button data-open="contact">Contact</button>
+        </nav>
+      </div>
+      <div class="mb-right">
+        <button class="mb-pill" id="mb-recruiter" title="A clean one-page view for busy readers">
+          <span class="dot"></span>Recruiter mode
+        </button>
+        <button class="mb-icon" id="mb-search" aria-label="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <span class="mb-clock" id="mb-clock"></span>
+      </div>
+    </header>
+
+    <main id="desktop">
+      <section class="hero" id="hero">
+        <div class="status-pill" id="status-pill"><span class="pulse"></span><span>Open to opportunities</span></div>
+        <h1><span class="hi">Hi, I'm</span><span class="grad" id="hero-name">Your Name</span></h1>
+        <p class="typed-line"><span class="prompt">&gt;</span> <span id="typed"></span><span class="caret"></span></p>
+        <p class="hero-tag" id="hero-tag"></p>
+        <div class="hero-actions">
+          <button class="btn primary" data-open="projects">
+            View my work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn ghost" data-open="terminal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4M12 16h7"/></svg>
+            Open terminal
+          </button>
+        </div>
+        <p class="hint">Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search · drag windows around · try <code>sudo hire-me</code></p>
+      </section>
+
+      <nav id="icons" aria-label="Desktop apps"></nav>
+      <div id="windows"></div>
+    </main>
+
+    <nav id="dock" aria-label="Dock"></nav>
+    <div id="toasts" aria-live="polite"></div>
+  </div>
+
+  <!-- Spotlight search -->
+  <div id="spotlight" hidden>
+    <div class="sp-panel" role="dialog" aria-label="Search">
+      <div class="sp-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="sp-q" placeholder="Search apps, projects and actions…" autocomplete="off" spellcheck="false" />
+        <kbd>esc</kbd>
+      </div>
+      <ul id="sp-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Recruiter mode (clean one-page view, also used for printing a CV) -->
+  <div id="recruiter" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/scene.js?v=2"></script>
+  <script src="js/terminal.js?v=2"></script>
+  <script src="js/os.js?v=2"></script>
+</body>
+</html>
